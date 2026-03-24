@@ -138,4 +138,22 @@ function App() {
   )
 }
 
-export default App
+export default App;
+
+function TodoListItem({value,indexNumber,todoList,setTodoList}) {
+
+    let [status,setStatus] = useState(false)
+
+    let deleteRow=()=>{
+        let finalData=todoList.filter((value,index)=>index!=indexNumber)
+        setTodoList(finalData);
+    }
+
+    let checkStatus=()=>{
+        setStatus(!status);
+    }
+
+    return (
+        <li className={(status)? 'completetodo': ''} onClick={checkStatus}>{indexNumber+1} {value} <span onClick={deleteRow}>&times;</span></li>
+    )
+};
