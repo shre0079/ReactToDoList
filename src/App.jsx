@@ -6,7 +6,26 @@ import './App.css'
 import {useState} from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
+
+    let [todoList, setTodoList] = useState([]);
+
+    let saveToDoList = (event) => {
+        event.preventDefault();
+
+        let toname = event.target.toname.value;
+
+        if (!todoList.includes(toname)) {
+            let finalToDoList = [...todoList, toname];
+            setTodoList(finalToDoList);
+        } else {
+            alert("ToDo Name Already Exists");
+        }
+
+
+        event.target.toname.value = "";
+    }
+
+    let list = todoList.map((value, index) => {
 
   return (
     <>
