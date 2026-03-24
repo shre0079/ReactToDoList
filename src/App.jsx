@@ -27,27 +27,19 @@ function App() {
 
     let list = todoList.map((value, index) => {
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        return (
+            <TodoListItem value={value} key={index} indexNumber={index}
+                          todoList={todoList}
+                          setTodoList={setTodoList}
+            />
+        )
+    })
+    return (<div className="App">
+        <h1>ToDoList</h1>
+        <form onSubmit={saveToDoList}>
+            <input type='text' name="toname"/>
+            <button>Save</button>
+        </form>
 
       <div className="ticks"></div>
 
